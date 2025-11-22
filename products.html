@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | WEARNUDE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <nav class="nav-menu">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="#" class="nav-link">Nipple Covers</a>
+                <a href="#" class="nav-link">Shapewear</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <a href="index.html" class="logo">WEARNUDE</a>
+
+            <div class="header-icons">
+                <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 class="h3">Your Bag</h3>
+            <button class="icon-btn" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="flex justify-between" style="margin-bottom: 1rem;">
+                <span>Subtotal</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <a href="cart.html" class="btn btn-primary" style="width: 100%;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main style="padding-top: var(--header-height);">
+        <div class="container" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-2xl);">
+            <div class="text-center" style="margin-bottom: var(--spacing-xl);">
+                <span class="uppercase"
+                    style="letter-spacing: 0.2em; font-size: 12px; color: var(--color-text-light);">Collection</span>
+                <h1 class="h2" style="margin-top: var(--spacing-sm);">SHOP ALL</h1>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex justify-center gap-md"
+                style="margin-bottom: var(--spacing-xl); border-bottom: 1px solid var(--color-border); padding-bottom: var(--spacing-md);">
+                <button class="btn btn-outline" style="padding: 8px 20px; font-size: 11px;">All</button>
+                <button class="btn" style="padding: 8px 20px; font-size: 11px; color: var(--color-text-light);">Nipple
+                    Covers</button>
+                <button class="btn"
+                    style="padding: 8px 20px; font-size: 11px; color: var(--color-text-light);">Shapewear</button>
+                <button class="btn"
+                    style="padding: 8px 20px; font-size: 11px; color: var(--color-text-light);">Accessories</button>
+            </div>
+
+            <div class="grid gap-md"
+                style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); row-gap: var(--spacing-lg);"
+                id="product-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Nipple Covers</a></li>
+                        <li><a href="#">Shapewear</a></li>
+                        <li><a href="#">Underwear</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay in the loop</h4>
+                    <p style="font-size: 14px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">
+                        Subscribe for updates and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 1rem; width: 100%;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="text-align: center; font-size: 12px; opacity: 0.6; padding-top: var(--spacing-md); border-top: 1px solid rgba(99,53,35,0.1);">
+                <p>&copy; 2025 WEARNUDE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

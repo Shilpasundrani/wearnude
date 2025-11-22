@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | WEARNUDE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <nav class="nav-menu">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="#" class="nav-link">Nipple Covers</a>
+                <a href="#" class="nav-link">Shapewear</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <a href="index.html" class="logo">WEARNUDE</a>
+
+            <div class="header-icons">
+                <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 class="h3" style="font-size: 1.2rem;">Your Bag</h3>
+            <button class="icon-btn" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="flex justify-between" style="margin-bottom: 1rem; font-size: 14px;">
+                <span>Subtotal</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <p style="font-size: 12px; color: var(--color-text-light); margin-bottom: 1rem; text-align: center;">
+                Shipping & taxes calculated at checkout.</p>
+            <a href="cart.html" class="btn btn-primary" style="width: 100%;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main style="padding-top: var(--header-height);">
+        <div class="container" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-2xl);">
+            <div class="text-center" style="margin-bottom: var(--spacing-xl);">
+                <h1 class="h2">CHECKOUT</h1>
+            </div>
+
+            <div class="grid gap-xl" style="grid-template-columns: 1.5fr 1fr; align-items: start;">
+                <!-- Checkout Form -->
+                <div class="reveal-text">
+                    <h3 class="h3"
+                        style="margin-bottom: var(--spacing-md); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                        Shipping Address</h3>
+                    <form
+                        onsubmit="event.preventDefault(); alert('Thank you for your order! This is a demo.'); localStorage.removeItem('wearnude_cart'); window.location.href='index.html';"
+                        style="display: grid; gap: 1rem;">
+                        <input type="email" placeholder="Email" class="newsletter-input" required>
+                        <div class="grid gap-sm" style="grid-template-columns: 1fr 1fr;">
+                            <input type="text" placeholder="First Name" class="newsletter-input" required>
+                            <input type="text" placeholder="Last Name" class="newsletter-input" required>
+                        </div>
+                        <input type="text" placeholder="Address" class="newsletter-input" required>
+                        <input type="text" placeholder="Apartment, suite, etc. (optional)" class="newsletter-input">
+                        <div class="grid gap-sm" style="grid-template-columns: 1fr 1fr 1fr;">
+                            <input type="text" placeholder="City" class="newsletter-input" required>
+                            <input type="text" placeholder="State" class="newsletter-input" required>
+                            <input type="text" placeholder="ZIP Code" class="newsletter-input" required>
+                        </div>
+                        <input type="tel" placeholder="Phone" class="newsletter-input" required>
+
+                        <div style="margin-top: var(--spacing-md);">
+                            <h3 class="h3"
+                                style="margin-bottom: var(--spacing-md); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                                Payment</h3>
+                            <div
+                                style="padding: var(--spacing-md); border: 1px solid var(--color-border); background-color: #fff; text-align: center; color: var(--color-text-light); font-size: 14px;">
+                                <i class="fa-solid fa-lock"
+                                    style="margin-bottom: 8px; display: block; font-size: 20px;"></i>
+                                Secure Payment Processing (Demo)
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; margin-top: var(--spacing-md);">Pay Now</button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="reveal-text"
+                    style="background-color: #fff; padding: var(--spacing-lg); border: 1px solid var(--color-border); position: sticky; top: 120px;">
+                    <h3 class="h3"
+                        style="margin-bottom: var(--spacing-md); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                        Order Summary</h3>
+                    <div id="checkout-items"
+                        style="max-height: 300px; overflow-y: auto; margin-bottom: var(--spacing-md);">
+                        <!-- Items injected by JS -->
+                        <p class="text-center" style="color: var(--color-text-light); font-size: 14px;">Loading cart...
+                        </p>
+                    </div>
+                    <div style="border-top: 1px solid var(--color-border); padding-top: var(--spacing-md);">
+                        <div class="flex justify-between" style="margin-bottom: 12px; font-size: 14px;">
+                            <span style="color: var(--color-text-light);">Subtotal</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between" style="margin-bottom: 12px; font-size: 14px;">
+                            <span style="color: var(--color-text-light);">Shipping</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="flex justify-between font-medium"
+                            style="margin-top: var(--spacing-md); font-size: 1.1rem; border-top: 1px solid var(--color-border); padding-top: var(--spacing-md);">
+                            <span>Total</span>
+                            <span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Nipple Covers</a></li>
+                        <li><a href="#">Shapewear</a></li>
+                        <li><a href="#">Underwear</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay in the loop</h4>
+                    <p style="font-size: 14px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">
+                        Subscribe for updates and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 1rem; width: 100%;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="text-align: center; font-size: 12px; opacity: 0.6; padding-top: var(--spacing-md); border-top: 1px solid rgba(99,53,35,0.1);">
+                <p>&copy; 2025 WEARNUDE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Inline script to populate checkout summary specifically
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutItemsContainer = document.getElementById('checkout-items');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutTotal = document.getElementById('checkout-total');
+
+            const cart = JSON.parse(localStorage.getItem('wearnude_cart')) || [];
+
+            if (checkoutItemsContainer) {
+                checkoutItemsContainer.innerHTML = '';
+                let total = 0;
+
+                if (cart.length === 0) {
+                    checkoutItemsContainer.innerHTML = '<p style="font-size: 14px; color: var(--color-text-light);">Your cart is empty.</p>';
+                } else {
+                    cart.forEach(item => {
+                        total += item.price * item.quantity;
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'flex justify-between items-center';
+                        itemEl.style.marginBottom = '1rem';
+                        itemEl.innerHTML = `
+                            <div class="flex items-center gap-sm">
+                                <div style="position: relative;">
+                                    <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 80px; object-fit: cover; border: 1px solid var(--color-border);">
+                                    <span style="position: absolute; top: -8px; right: -8px; background: var(--color-text-light); color: #fff; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">${item.quantity}</span>
+                                </div>
+                                <div>
+                                    <p style="font-size: 13px; font-weight: 500; max-width: 150px;">${item.name}</p>
+                                    <p style="font-size: 12px; color: var(--color-text-light);">Nude</p>
+                                </div>
+                            </div>
+                            <span style="font-size: 14px;">$${(item.price * item.quantity).toFixed(2)}</span>
+                        `;
+                        checkoutItemsContainer.appendChild(itemEl);
+                    });
+                }
+
+                if (checkoutSubtotal) checkoutSubtotal.textContent = `$${total.toFixed(2)}`;
+                if (checkoutTotal) checkoutTotal.textContent = `$${total.toFixed(2)}`;
+            }
+        });
+    </script>
+</body>
+
+</html>

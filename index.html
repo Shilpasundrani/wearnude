@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEARNUDE | The Invisible Collection</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <nav class="nav-menu">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="#" class="nav-link">Nipple Covers</a>
+                <a href="#" class="nav-link">Shapewear</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <a href="index.html" class="logo">WEARNUDE</a>
+
+            <div class="header-icons">
+                <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="icon-btn" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3 class="h3">Your Bag</h3>
+            <button class="icon-btn" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="flex justify-between" style="margin-bottom: 1rem;">
+                <span>Subtotal</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <a href="cart.html" class="btn btn-primary" style="width: 100%;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero"
+            style="height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <div class="parallax-bg"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 120%; background-image: url('https://wearnude.com/cdn/shop/files/Latte_8cm.jpg?v=1760381354&width=1946'); background-size: cover; background-position: center; transform: translateY(0); will-change: transform;">
+            </div>
+            <div class="container text-center" style="position: relative; z-index: 1; color: #fff;">
+                <h1 class="h1 reveal-text" style="color: #633523; margin-bottom: var(--spacing-md);">THE
+                    INVISIBLE<br>COLLECTION</h1>
+                <p class="reveal-text"
+                    style="color: #633523; font-size: 1.2rem; margin-bottom: var(--spacing-lg); max-width: 600px; margin-left: auto; margin-right: auto; transition-delay: 0.2s;">
+                    Seamless essentials designed to disappear, so you can stand out.</p>
+                <div class="reveal-text" style="transition-delay: 0.4s;">
+                    <a href="products.html" class="btn btn-primary">Shop Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="container" style="padding-top: var(--spacing-2xl); padding-bottom: var(--spacing-2xl);">
+            <div class="flex justify-between items-center" style="margin-bottom: var(--spacing-xl);">
+                <h2 class="h2 reveal-text">BEST SELLERS</h2>
+                <a href="products.html" class="btn btn-outline reveal-text">View All</a>
+            </div>
+            <div class="grid gap-md" style="grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));"
+                id="featured-products">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+
+        <!-- Editorial Section -->
+        <section style="padding: var(--spacing-2xl) 0;">
+            <div class="container grid gap-xl" style="grid-template-columns: 1fr 1fr; align-items: center;">
+                <div class="scale-hover reveal-text">
+                    <img src="https://wearnude.com/cdn/shop/files/1_7f437295-f373-43cb-8e4e-81168af21472.png?v=1760267816&width=1946"
+                        alt="Editorial" style="width: 100%; height: 800px; object-fit: cover;">
+                </div>
+                <div style="padding: var(--spacing-lg);">
+                    <span class="uppercase"
+                        style="letter-spacing: 0.2em; font-size: 12px; display: block; margin-bottom: var(--spacing-sm); color: var(--color-text-light);">Our
+                        Philosophy</span>
+                    <h2 class="h2 reveal-text" style="margin-bottom: var(--spacing-md);">DESIGNED FOR<br>EVERY BODY</h2>
+                    <p class="reveal-text" style="margin-bottom: var(--spacing-md); color: var(--color-text-light);">We
+                        believe in essentials that blend seamlessly with your skin tone. Our collection provides
+                        invisible support, allowing you to wear what you want with confidence.</p>
+                    <a href="#" class="btn btn-outline reveal-text">Read Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee -->
+        <div
+            style="overflow: hidden; white-space: nowrap; padding: var(--spacing-md) 0; background-color: var(--color-primary); color: var(--color-secondary);">
+            <div style="display: inline-block; animation: marquee 20s linear infinite;">
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">FREE SHIPPING ON ORDERS OVER
+                    $50</span>
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">WEAR WHAT YOU WANT</span>
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">INVISIBLE COMFORT</span>
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">FREE SHIPPING ON ORDERS OVER
+                    $50</span>
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">WEAR WHAT YOU WANT</span>
+                <span style="font-size: 1.5rem; margin-right: 4rem; letter-spacing: 0.1em;">INVISIBLE COMFORT</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Nipple Covers</a></li>
+                        <li><a href="#">Shapewear</a></li>
+                        <li><a href="#">Underwear</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay in the loop</h4>
+                    <p style="font-size: 14px; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">
+                        Subscribe for updates and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 1rem; width: 100%;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="text-align: center; font-size: 12px; opacity: 0.6; padding-top: var(--spacing-md); border-top: 1px solid rgba(99,53,35,0.1);">
+                <p>&copy; 2025 WEARNUDE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <style>
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</body>
+
+</html>
